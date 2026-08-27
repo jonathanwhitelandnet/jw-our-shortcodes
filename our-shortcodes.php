@@ -3,7 +3,7 @@ namespace jw\os;
 /*
 Plugin Name: Our Shortcodes
 Description: Extra shortcodes and their support functions: [copyright], [if], [nowrap], and  [years].
-Version: 2.1.1
+Version: 2.1.2
 Author: Jonathan Whiteland
 Author URI: http://www.whiteland.net
 */
@@ -67,6 +67,18 @@ function expand_commaed_list ($commaed_list)
 
 	return $list_as_array;
 }
+
+
+
+function append_github_row_meta_link( $plugin_meta, $plugin_file ) {
+    // Target only your specific plugin
+    if (strpos( $plugin_file, 'our-shortcodes.php') !== FALSE ) {
+        $github_link = '<a href="https://github.com/jonathanwhitelandnet/jw-our-shortcodes" target="_blank" rel="noopener noreferrer">' . __( 'GitHub', 'jwos' ) . '</a>';
+        $plugin_meta[] = $github_link;
+    }
+    return $plugin_meta;
+}
+add_filter( 'plugin_row_meta', __NAMESPACE__ . '\append_github_row_meta_link', 10, 2 );
 
 
 function init ()
